@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌟 Misión 5: Vida o Riesgo: El Poder del Comportamiento Humano</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #111111; color: #E5E7EB; }
+    h1, h2, h3, .font-title { font-family: 'Orbitron', sans-serif; }
+    .theme-text-orange { color: #F97316; text-shadow: 0 0 10px rgba(249,115,22,.7); }
+    .theme-box { border: 2px solid #4B5563; box-shadow: 0 0 15px rgba(249,115,22,.2), inset 0 0 8px rgba(75,85,99,.5); background: rgba(20,20,20,.6); backdrop-filter: blur(10px); }
+    .theme-button { border: 2px solid; transition: all .3s ease; text-shadow: 0 0 2px currentColor; }
+    .theme-button-primary { border-color:#F97316; color:#FDBA74; background:transparent; box-shadow:0 0 5px #F97316, inset 0 0 5px rgba(249,115,22,.3); }
+    .theme-button-primary:hover { background:#F97316; color:#111; box-shadow:0 0 20px #F97316; }
+    .theme-button-secondary { border-color:#9CA3AF; color:#E5E7EB; box-shadow:0 0 5px #9CA3AF, inset 0 0 5px rgba(156,163,175,.2); }
+    .theme-button-secondary:hover { background:#9CA3AF; color:#111; box-shadow:0 0 20px #9CA3AF; }
+    .option-item { border: 2px solid #4B5563; background: rgba(40,40,40,.5); transition: all .2s; }
+    .option-item:hover, .option-item.selected { border-color:#F97316; background: rgba(249,115,22,.2); box-shadow: 0 0 10px #F97316; }
+    .progress-bar-inner { transition: all .5s ease-in-out; text-shadow: 0 0 5px #000; }
+    .timer-bar-inner { transition: all 1s linear; animation: pulse-orange 2s infinite; }
+    @keyframes pulse-orange { 0%{ box-shadow:0 0 3px #F97316 } 50%{ box-shadow:0 0 10px #F97316 } 100%{ box-shadow:0 0 3px #F97316 } }
+    .option-item:focus, .theme-select:focus { outline: none; box-shadow: 0 0 0 3px rgba(249,115,22,.6); border-color: #F97316; }
+    .pulsing-badge { animation: pulse-badge 2s infinite ease-in-out; }
+    @keyframes pulse-badge { 
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(252, 211, 77, 0.5)); }
+      50% { filter: drop-shadow(0 0 20px rgba(251, 191, 36, 1)); }
+    }
+    .theme-select {
+        background-color: #1f2937;
+        border: 2px solid #4b5563;
+        color: #e5e7eb;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ca3af' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1em 1em;
+        padding-right: 2.5rem;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-2 sm:p-4">
+  <div id="game-container" class="w-full max-w-4xl mx-auto">
+    <!-- Pantalla inicial -->
+    <div id="start-screen" class="text-center">
+      <img src="https://i.imgur.com/jrW2403.png" alt="Logo de la Agencia Nacional de Seguridad Vial y Equipares" class="mx-auto mb-6 h-20" />
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-orange-500 mb-2 theme-text-orange">🌟 Misión 5: Vida o Riesgo</h1>
+      <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-amber-300 mb-4 font-title">El Poder del Comportamiento Humano</h2>
+      <div class="theme-box p-4 sm:p-6 rounded-2xl">
+        <p class="text-sm sm:text-base text-gray-200 mb-2">En tu territorio la siniestralidad vial está aumentando. No basta con hablar de normas: hay que mirar cómo las emociones, los hábitos y las culturas influyen en cada decisión en la vía.</p>
+        <p class="text-sm sm:text-base text-amber-200 font-medium mb-6">Tu misión es superar 10 retos que te pondrán en el lugar de una lideresa o líder comunitario/a, capaz de comprender y transformar comportamientos inseguros.</p>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <button onclick="startGame()" class="theme-button theme-button-primary font-bold py-3 px-6 sm:px-8 rounded-lg text-base sm:text-lg uppercase font-title">Aceptar Misión</button>
+          <button onclick="toggleFullScreen()" class="sm:hidden theme-button theme-button-secondary font-bold py-3 px-6 rounded-lg text-base uppercase font-title flex items-center justify-center gap-2">
+            <i class="ph ph-arrows-out"></i>
+            Pantalla Completa
+          </button>
+        </div>
+        <p class="sm:hidden mt-2 text-xs text-gray-400">Sugerencia: activa <b>pantalla completa</b> para una mejor experiencia.</p>
+      </div>
+    </div>
+
+    <!-- Juego principal -->
+    <div id="main-game" class="hidden">
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full items-start">
+        
+        <!-- Bars Container -->
+        <div class="w-full sm:w-auto flex flex-row gap-4 items-start shrink-0">
+          <!-- Progress Bar -->
+          <div class="relative w-full sm:w-8 h-8 sm:h-64 bg-gray-800 rounded-full border-2 border-gray-600 overflow-hidden">
+            <div id="progress-bar" class="absolute bottom-0 left-0 bg-gradient-to-r sm:bg-gradient-to-t from-orange-500 to-amber-500 progress-bar-inner flex items-center justify-center text-black font-bold text-xs font-title" style="width: 0%; height: 0%;">
+              <!-- Text content is set by JS -->
+            </div>
+          </div>
+          <!-- Timer Bar -->
+          <div class="relative w-full sm:w-4 h-4 sm:h-64 bg-gray-800 rounded-full border-2 border-gray-600 overflow-hidden">
+            <div id="timer-bar" class="absolute bottom-0 left-0 w-full bg-gradient-to-r sm:bg-gradient-to-t from-amber-400 to-orange-500 rounded-full timer-bar-inner" style="width: 100%; height: 100%;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Content Wrapper -->
+        <div class="flex-grow w-full">
+          <div id="game-content" class="theme-box p-4 rounded-2xl relative h-full">
+            <button id="fullscreen-btn" onclick="toggleFullScreen()" class="sm:hidden absolute top-2 right-2 text-gray-400 hover:text-white transition-colors z-20" aria-label="Pantalla completa">
+              <i class="ph ph-arrows-out text-2xl"></i>
+            </button>
+            <div class="flex justify-between items-start mb-2">
+              <h2 id="puzzle-title" class="text-xl sm:text-2xl font-bold text-orange-400 flex items-center gap-3"></h2>
+            </div>
+            <div id="puzzle-content" class="min-h-[280px] sm:min-h-[320px]"></div>
+            <div id="navigation-buttons" class="mt-4 flex justify-end items-center"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pantalla final -->
+    <div id="win-screen" class="hidden text-center">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-400 mb-2 theme-text-orange">¡Misión Cumplida!</h1>
+        <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-amber-300 mb-4 font-title">Vida o Riesgo: El Poder del Comportamiento Humano</h2>
+        <div class="theme-box p-4 sm:p-8 rounded-2xl">
+            <img src="https://i.imgur.com/jrW2403.png" alt="Logo de la Agencia Nacional de Seguridad Vial y Equipares" class="mx-auto mb-6 h-16" />
+            <div class="flex flex-col md:flex-row justify-center items-center gap-x-6 gap-y-4 mb-6">
+                <svg class="w-24 h-24 sm:w-32 sm:h-32 pulsing-badge flex-shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 15.5C15.0376 15.5 17.5 13.0376 17.5 10C17.5 6.96243 15.0376 4.5 12 4.5C8.96243 4.5 6.5 6.96243 6.5 10C6.5 13.0376 8.96243 15.5 12 15.5Z" fill="url(#paint0_linear_1_2)"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 17C15.866 17 19 13.866 19 10C19 6.13401 15.866 3 12 3C8.13401 3 5 6.13401 5 10C5 13.866 8.13401 17 12 17ZM12 15.5C15.0376 15.5 17.5 13.0376 17.5 10C17.5 6.96243 15.0376 4.5 12 4.5C8.96243 4.5 6.5 6.96243 6.5 10C6.5 13.0376 8.96243 15.5 12 15.5Z" fill="url(#paint1_linear_1_2)"/>
+                    <path d="M10 21L10 16" stroke="url(#paint2_linear_1_2)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M14 21L14 16" stroke="url(#paint3_linear_1_2)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M6 21L10 16" stroke="url(#paint4_linear_1_2)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M18 21L14 16" stroke="url(#paint5_linear_1_2)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M10 10.5L11.5 12L14.5 9" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="paint0_linear_1_2" x1="12" y1="4.5" x2="12" y2="15.5" gradientUnits="userSpaceOnUse"><stop stop-color="#FCD34D"/><stop offset="1" stop-color="#FBBF24"/></linearGradient>
+                        <linearGradient id="paint1_linear_1_2" x1="12" y1="3" x2="12" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#CA8A04"/><stop offset="1" stop-color="#854D0E"/></linearGradient>
+                        <linearGradient id="paint2_linear_1_2" x1="10.5" y1="16" x2="10.5" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#F97316"/><stop offset="1" stop-color="#D97706"/></linearGradient>
+                        <linearGradient id="paint3_linear_1_2" x1="14.5" y1="16" x2="14.5" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#F97316"/><stop offset="1" stop-color="#D97706"/></linearGradient>
+                        <linearGradient id="paint4_linear_1_2" x1="8" y1="16" x2="8" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#F97316"/><stop offset="1" stop-color="#D97706"/></linearGradient>
+                        <linearGradient id="paint5_linear_1_2" x1="16" y1="16" x2="16" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#F97316"/><stop offset="1" stop-color="#D97706"/></linearGradient>
+                    </defs>
+                </svg>
+                <div class="text-center md:text-left">
+                    <p class="text-base sm:text-lg text-amber-300 font-title mb-1">Insignia Obtenida:</p>
+                    <h3 class="text-xl sm:text-2xl text-white font-bold font-title">Guardián/a de la Cultura Vial</h3>
+                </div>
+            </div>
+            <p class="text-base sm:text-lg text-amber-100 mb-4">Comprendes que el comportamiento humano es clave en la seguridad vial y sabes usar mensajes claros, neurociencia y participación comunitaria para lograr un cambio.</p>
+        </div>
+        <button onclick="restartGame()" class="theme-button theme-button-secondary font-bold py-3 px-8 rounded-lg text-lg sm:text-xl uppercase mt-8 font-title">Jugar de Nuevo</button>
+    </div>
+  </div>
+
+  <script>
+  /* =========================
+     CONFIG & BANCO DE RETOS
+   ========================= */
+  const puzzles = [
+    { type:'single-choice', icon:'ph-check-circle-fill',
+      context: 'En un debate comunitario, alguien insiste:',
+      question:'“Los siniestros son casi siempre por mala infraestructura.” ¿Qué respondes?',
+      options:['Verdadero','Falso'],
+      correct:1,
+      feedbackCorrect:'¡Correcto! Más del 90% de los siniestros se relacionan con el comportamiento humano.',
+      feedbackIncorrect:'No. Desconocer el factor humano limita las soluciones efectivas.'
+    },
+    { type:'single-choice', icon:'ph-radio-button-fill',
+      context: 'Tu equipo diseña un cartel para promover el uso del casco:',
+      question:'“Protege tu vida con empatía: usa casco.” ¿Cuál es su mayor fortaleza?',
+      options:['Su claridad','Su longitud','Usa tecnicismos','Tiene estadísticas'],
+      correct:0,
+      feedbackCorrect:'¡Correcto! La claridad permite que el mensaje sea entendido y recordado.',
+      feedbackIncorrect:'No. Sin claridad, los mensajes pierden impacto.'
+    },
+    { type:'single-choice', icon:'ph-text-aa-fill',
+      context: 'Un mural escolar necesita una frase poderosa. Completa el espacio:',
+      question:'“Usar ______ es un simple gesto que salva vidas”.',
+      options:['Cinturón de seguridad','El claxon','Luces de parqueo'],
+      correct:0,
+      feedbackCorrect:'¡Correcto! El cinturón es un hábito sencillo que salva vidas.',
+      feedbackIncorrect:'No. El claxon y las luces no son acciones universales de cuidado.'
+    },
+    { type: 'dropdown-matching', icon: 'ph-arrows-left-right-fill',
+      context: 'Como líder, usas la neurociencia para cambiar hábitos.',
+      question: 'Relaciona cada principio con su aplicación:',
+      stems: ['Para captar la atención', 'Para evocar emociones', 'Para contar historias'],
+      options: ['Uso colores y frases cortas', 'Cuento historias de familias', 'Uso testimonios de sobrevivientes'],
+      correct: {0:0, 1:1, 2:2}, 
+      feedbackCorrect: '¡Bien! Captar, emocionar y narrar son llaves para transformar hábitos.',
+      feedbackIncorrect: 'Error. Si confundimos principios, el mensaje pierde poder.'
+    },
+    { type:'multiple-choice', icon:'ph-list-checks-fill',
+      context: 'Al salir de una escuela, ves varias escenas.',
+      question:'¿Cuáles son riesgos que la gente ha normalizado?',
+      options:['Moto en la acera','Cruzar fuera del paso peatonal','Taxi respetando el semáforo','Bicicleta con luces de noche'],
+      correct:[0,1],
+      feedbackCorrect:'¡Correcto! Estacionar en aceras y cruzar mal son riesgos normalizados.',
+      feedbackIncorrect:'No. Lo que parece “cotidiano” puede ser la base de un siniestro.'
+    },
+    { type:'numbered-ordering', icon:'ph-list-numbers-fill',
+      context: 'Un motociclista duda sobre usar casco. El cambio es un proceso.',
+      question:'Ordena las fases para que adopte el hábito:',
+      items:['Acción (Usa el casco)','Contemplación (Lo considera)','Precontemplación (No le importa)','Mantenimiento (Es un hábito)','Preparación (Decide comprarlo)'],
+      correct: {0:4, 1:2, 2:1, 3:5, 4:3},
+      feedbackCorrect:'¡Correcto! El cambio es un viaje que requiere acompañamiento.',
+      feedbackIncorrect:'No. Confundir fases puede frustrar los procesos comunitarios.'
+    },
+    { type:'single-choice', icon:'ph-check-circle-fill',
+      context: 'Se discute en tu comunidad:',
+      question:'¿Es verdad que liderazgos femeninos y diversos promueven una mayor cultura del cuidado en las vías?',
+      options:['Verdadero','Falso'],
+      correct:0,
+      feedbackCorrect:'¡Correcto! La evidencia respalda este impacto positivo en la seguridad vial.',
+      feedbackIncorrect:'No. Desconocerlo impide diseñar estrategias inclusivas.'
+    },
+    { type:'single-choice', icon:'ph-radio-button-fill',
+      context: 'Tu comunidad quiere detener la conducción en contravía.',
+      question:'¿Qué estrategia tiene mayor impacto real?',
+      options:['Amenazar con sanciones','Marketing social con mensajes locales','Un comunicado técnico','Ignorar la situación'],
+      correct:1,
+      feedbackCorrect:'¡Correcto! Las estrategias cercanas y positivas cambian más que la imposición.',
+      feedbackIncorrect:'No. Sancionar sin sensibilizar suele generar rechazo.'
+    },
+    { type: 'dropdown-matching', icon: 'ph-arrows-left-right-fill',
+      context: 'Hay "mandatos culturales" que generan riesgo. Relaciona cada uno con su consecuencia:',
+      question: '',
+      stems: ['“Llegar rápido es de mejores”', '“El cinturón no es necesario”', '“Enojado/a controlo mejor”'],
+      options: ['Causa exceso de velocidad', 'Aumenta letalidad en choques', 'Lleva a conducción agresiva'],
+      correct: {0:0, 1:1, 2:2},
+      feedbackCorrect: '¡Correcto! Identificar los mandatos permite diseñar mensajes para transformarlos.',
+      feedbackIncorrect: 'No. Estos discursos normalizados están costando vidas.'
+    },
+    { type:'multiple-choice', icon:'ph-list-checks-fill',
+      context: 'Implementas “caminatas seguras” al colegio.',
+      question:'Para que sea un éxito a largo plazo, ¿qué elementos son indispensables?',
+      options:['Participación ciudadana','Enfoque local','Medición de impacto','Acciones aisladas'],
+      correct:[0,1,2],
+      feedbackCorrect:'¡Correcto! La sostenibilidad se logra con participación y evaluación.',
+      feedbackIncorrect:'No. Las acciones aisladas se diluyen y no generan cultura.'
+    }
+  ];
+
+  let state = { index: 0, solved: new Array(puzzles.length).fill(false), selected: [], soundReady: false, verifying: false };
+
+  const UI = {
+    startScreen: document.getElementById('start-screen'),
+    mainGame: document.getElementById('main-game'),
+    winScreen: document.getElementById('win-screen'),
+    puzzleTitle: document.getElementById('puzzle-title'),
+    puzzleContent: document.getElementById('puzzle-content'),
+    progressBar: document.getElementById('progress-bar'),
+    timerBar: document.getElementById('timer-bar'),
+    navButtons: document.getElementById('navigation-buttons'),
+    gameCard: document.getElementById('game-content')
+  };
+
+  const TIMER_DURATION = 45; 
+  let timerInterval = null;
+
+  let sounds;
+  function initAudio(){
+    if (state.soundReady) return;
+    sounds = {
+      click: new Tone.MembraneSynth().toDestination(),
+      correct: new Tone.Synth({ oscillator:{ type:'sine' }, envelope:{ attack:0.005, decay:0.1, sustain:0.3, release:1 }}).toDestination(),
+      incorrect: new Tone.Synth({ oscillator:{ type:'square' }, envelope:{ attack:0.01, decay:0.2, sustain:0.1, release:0.5 }}).toDestination(),
+      tick: new Tone.Synth({ oscillator:{ type:'triangle' }, volume:-20, envelope:{ attack:0.001, decay:0.1, sustain:0, release:0.1 }}).toDestination(),
+      win: new Tone.PolySynth(Tone.Synth, { volume: -8, envelope: { attack: 0.01, decay: 0.5, sustain: 0.2, release: 0.5 } }).toDestination(),
+      applause: new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.005, decay: 0.3, sustain: 0.1, release: 0.5 }, volume: -10 }).toDestination()
+    };
+    state.soundReady = true;
+  }
+  function play(name){
+    if (!state.soundReady || !sounds) return;
+    try {
+      if (name === 'win') {
+        sounds.win.triggerAttackRelease(["C4", "E4", "G4", "C5"], "1s", Tone.now());
+        return;
+      }
+      if (name === 'applause') {
+          sounds.applause.triggerAttackRelease("0.8s", Tone.now());
+          return;
+      }
+      const map = { click:['C1','8n'], correct:['C5','8n'], incorrect:['F3','8n'], tick:['C4','16n'] };
+      sounds[name]?.triggerAttackRelease(...map[name]);
+    } catch (e) { console.error("Sound error:", e); }
+  }
+
+  async function startGame(){
+    try { await Tone.start(); } catch(e){}
+    initAudio();
+    play('click');
+    UI.startScreen.classList.add('hidden');
+    UI.mainGame.classList.remove('hidden');
+    UI.gameCard.classList.add('relative');
+    loadPuzzle(state.index);
+  }
+  function restartGame(){
+    play('click');
+    clearInterval(timerInterval);
+    state = { index:0, solved:new Array(puzzles.length).fill(false), selected:[], soundReady:true, verifying:false };
+    UI.winScreen.classList.add('hidden');
+    UI.startScreen.classList.remove('hidden');
+    updateProgress();
+  }
+
+  function updateProgress(){
+    const solvedCount = state.solved.filter(Boolean).length;
+    const pct = Math.round((solvedCount / puzzles.length) * 100);
+    UI.progressBar.style.width = pct + '%';
+    UI.progressBar.style.height = pct + '%';
+    UI.progressBar.textContent = pct + '%';
+  }
+
+  function loadPuzzle(i){
+    clearInterval(timerInterval);
+    state.selected = [];
+    state.verifying = false;
+    UI.gameCard.querySelector('#feedback-overlay')?.remove();
+    updateProgress();
+    const p = puzzles[i];
+    UI.puzzleTitle.innerHTML = `<i class="ph ${p.icon} text-2xl sm:text-3xl" aria-hidden="true"></i><span class="font-title" aria-live="polite">🔹 Reto ${i+1} de ${puzzles.length}</span>`;
+    
+    let contextHtml = p.context ? `<p class="text-xs sm:text-sm text-gray-400 mb-2">${p.context}</p>` : '';
+    let questionHtml = `<p class="text-base sm:text-lg mb-4 text-gray-200">${p.question}</p>`;
+    let html = contextHtml + questionHtml;
+    
+    let instruction = '';
+    if (p.type==='multiple-choice') instruction='(Selecciona <b>varias respuestas</b>)';
+    else if (p.type==='single-choice') instruction='(Selecciona <b>una respuesta</b>)';
+    else if (p.type==='numbered-ordering') instruction='(<b>Asigna un número</b> a cada fase para ordenarlas)';
+    else if (p.type==='dropdown-matching') instruction='(<b>Selecciona</b> la opción correcta para cada caso)';
+    html += `<p class="text-xs text-gray-500 mb-4">${instruction}</p>`;
+
+    if (p.type==='multiple-choice' || p.type==='single-choice'){
+      html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3" role="listbox">';
+      p.options.forEach((v,orig)=>{
+        html += `<div tabindex="0" role="option" aria-selected="false" data-original-index="${orig}" onclick="toggleSelect(this, ${orig}, '${p.type}')" onkeydown="handleOptionKey(event, this, ${orig}, '${p.type}')" class="option-item p-3 rounded-lg cursor-pointer flex items-center gap-3 text-sm"><i class="ph ph-caret-right text-orange-400 text-lg"></i> <div>${v}</div></div>`;
+      });
+      html += '</div>';
+    } else if (p.type === 'numbered-ordering') {
+        html += '<div class="space-y-3">';
+        const numItems = p.items.length;
+        p.items.forEach((item, index) => {
+            let optionsHtml = '';
+            for(let j = 1; j <= numItems; j++) {
+                optionsHtml += `<option value="${j}">${j}</option>`;
+            }
+            html += `
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2 rounded-lg bg-gray-900/50">
+                    <label for="order-select-${index}" class="stem flex-1 text-gray-300 text-sm mb-2 sm:mb-0">${item}</label>
+                    <select id="order-select-${index}" data-original-index="${index}" onchange="checkOrderingDropdowns()" class="theme-select p-2 rounded-lg w-full sm:w-24 text-sm">
+                        <option value="">Pos.</option>
+                        ${optionsHtml}
+                    </select>
+                </div>`;
+        });
+        html += '</div>';
+    } else if (p.type === 'dropdown-matching') {
+        html += '<div class="space-y-3">';
+        p.stems.forEach((stem, index) => {
+            let optionsHtml = p.options.map((opt, optIndex) => `<option value="${optIndex}">${opt}</option>`).join('');
+            html += `
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2 rounded-lg bg-gray-900/50">
+                    <label for="select-${index}" class="stem flex-1 text-gray-300 text-sm mb-2 sm:mb-0">${stem}</label>
+                    <select id="select-${index}" data-stem-index="${index}" onchange="checkDropdowns()" class="theme-select p-2 rounded-lg w-full sm:w-auto text-sm">
+                        <option value="">Selecciona...</option>
+                        ${optionsHtml}
+                    </select>
+                </div>`;
+        });
+        html += '</div>';
+    }
+
+    UI.puzzleContent.innerHTML = html;
+    const verify = `<button id="verifyBtn" onclick="checkAnswer()" class="theme-button theme-button-primary font-bold py-2 px-6 sm:py-3 sm:px-8 rounded-lg uppercase font-title opacity-50 pointer-events-none text-sm sm:text-base" aria-disabled="true">Verificar</button>`;
+    UI.navButtons.innerHTML = verify;
+    startTimer();
+  }
+
+  function nextChallenge(){
+    play('click');
+    state.index++;
+    if (state.index < puzzles.length){
+      loadPuzzle(state.index);
+    } else {
+      updateProgress();
+      play('win');
+      play('applause');
+      UI.mainGame.classList.add('hidden');
+      UI.winScreen.classList.remove('hidden');
+    }
+  }
+
+  function startTimer(){
+    clearInterval(timerInterval);
+    let timeLeft = TIMER_DURATION;
+    UI.timerBar.style.width = '100%';
+    UI.timerBar.style.height = '100%';
+    timerInterval = setInterval(()=>{
+      timeLeft--;
+      const pct = Math.max(0, (timeLeft / TIMER_DURATION) * 100);
+      UI.timerBar.style.width = pct + '%';
+      UI.timerBar.style.height = pct + '%';
+      if (timeLeft < 5) play('tick');
+      if (timeLeft <= 0){ clearInterval(timerInterval); timeUp(); }
+    }, 1000);
+  }
+  function timeUp(){
+    play('incorrect');
+    showOverlayFeedback('El pulso vital se agotó. ¡Pero en la movilidad segura, siempre hay una nueva oportunidad!', false, true);
+  }
+
+  function setVerifyEnabled(enabled){
+    const btn = document.getElementById('verifyBtn');
+    if (!btn) return;
+    if (enabled){ btn.classList.remove('opacity-50','pointer-events-none'); btn.setAttribute('aria-disabled','false'); }
+    else { btn.classList.add('opacity-50','pointer-events-none'); btn.setAttribute('aria-disabled','true'); }
+  }
+  
+  function handleOptionKey(e, el, origIdx, type){ if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggleSelect(el, origIdx, type); } }
+  
+  function toggleSelect(el, origIdx, type){
+    play('click');
+    if (type==='single-choice'){
+      document.querySelectorAll('#puzzle-content .option-item.selected').forEach(n=> n.classList.remove('selected'));
+      el.classList.add('selected'); state.selected = [origIdx];
+    } else {
+      el.classList.toggle('selected');
+      state.selected = Array.from(document.querySelectorAll('#puzzle-content .option-item.selected')).map(n => parseInt(n.dataset.originalIndex));
+    }
+    setVerifyEnabled(state.selected.length>0);
+  }
+
+  function checkDropdowns() {
+    const selects = document.querySelectorAll('#puzzle-content select');
+    const allSelected = Array.from(selects).every(s => s.value !== "");
+    setVerifyEnabled(allSelected);
+  }
+  function checkOrderingDropdowns() {
+    const selects = document.querySelectorAll('#puzzle-content select');
+    const allSelected = Array.from(selects).every(s => s.value !== "");
+    setVerifyEnabled(allSelected);
+  }
+
+  function checkAnswer(){
+    if (state.verifying) return; state.verifying = true; play('click');
+    const p = puzzles[state.index];
+    let ok = false;
+    if (p.type==='single-choice'){
+      ok = state.selected.length===1 && state.selected[0]===p.correct;
+    } else if (p.type==='multiple-choice'){
+      ok = p.correct.length===state.selected.length && p.correct.every(v=>state.selected.includes(v));
+    } else if (p.type === 'numbered-ordering') {
+        const selects = document.querySelectorAll('#puzzle-content select');
+        const selectedValues = Array.from(selects).map(s => s.value);
+        const hasDuplicates = new Set(selectedValues).size !== selectedValues.length;
+        if (hasDuplicates || selectedValues.includes("")) {
+            ok = false;
+        } else {
+            ok = Array.from(selects).every(select => {
+                const originalIndex = parseInt(select.dataset.originalIndex);
+                const selectedPosition = parseInt(select.value);
+                return p.correct[originalIndex] === selectedPosition;
+            });
+        }
+    } else if (p.type === 'dropdown-matching') {
+        const selects = document.querySelectorAll('#puzzle-content select');
+        ok = Array.from(selects).every(select => {
+            const stemIndex = parseInt(select.dataset.stemIndex);
+            return parseInt(select.value) === p.correct[stemIndex];
+        });
+    }
+    const feedbackText = ok ? p.feedbackCorrect : p.feedbackIncorrect;
+    showOverlayFeedback(feedbackText, ok);
+    if (ok){ play('correct'); state.solved[state.index] = true; updateProgress(); }
+    else { play('incorrect'); }
+  }
+
+  function showOverlayFeedback(text, isCorrect, timeOut=false){
+    clearInterval(timerInterval);
+    UI.gameCard.querySelector('#feedback-overlay')?.remove();
+    const color = isCorrect ? 'green' : 'red';
+    const icon  = isCorrect ? '🎯' : (timeOut ? '⏰' : '⚠️');
+    const title = isCorrect ? '¡ACERTADO!' : (timeOut ? '¡TIEMPO AGOTADO!' : 'REINTÉNTALO');
+    const wrapper = document.createElement('div');
+    wrapper.id = 'feedback-overlay';
+    wrapper.className = 'absolute inset-0 z-10 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4';
+    wrapper.innerHTML = `
+      <div class="relative w-full max-w-xl"><div class="absolute -inset-0.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400 rounded-3xl blur opacity-40"></div>
+        <div class="theme-box relative p-4 sm:p-6 rounded-3xl border-${color}-500 text-center">
+          <div class="text-3xl sm:text-4xl mb-2">${icon}</div><h3 class="text-xl sm:text-2xl md:text-3xl font-extrabold font-title text-${color}-400 tracking-wide">${title}</h3>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-amber-100">${text}</p>
+          <div class="mt-5 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+            ${isCorrect
+              ? '<button class="w-full sm:w-auto theme-button theme-button-primary font-bold py-2.5 px-4 rounded-lg font-title shadow-md text-sm sm:text-base" onclick="nextChallenge()">Siguiente &rarr;</button>'
+              : '<button class="w-full sm:w-auto theme-button theme-button-primary font-bold py-2.5 px-4 rounded-lg font-title shadow-md text-sm sm:text-base" onclick="loadPuzzle(state.index)">Reintentar</button>'}
+          </div>
+          <canvas id="confetti-canvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+        </div></div>`;
+    UI.gameCard.appendChild(wrapper);
+    UI.navButtons.innerHTML = '';
+    if (isCorrect) launchConfetti(wrapper.querySelector('#confetti-canvas'));
+  }
+
+  function toggleFullScreen(){
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(err => console.log(err.message));
+    else document.exitFullscreen();
+  }
+  document.addEventListener('fullscreenchange', ()=>{
+    const icon = document.querySelector('#fullscreen-btn i');
+    if (!icon) return;
+    icon.classList.toggle('ph-arrows-out', !document.fullscreenElement);
+    icon.classList.toggle('ph-arrows-in', !!document.fullscreenElement);
+  });
+
+  function launchConfetti(canvas){
+    if (!canvas) return; const ctx = canvas.getContext('2d'), D=devicePixelRatio;
+    canvas.width=canvas.offsetWidth*D; canvas.height=canvas.offsetHeight*D;
+    const p=Array.from({length:120},()=>({x:Math.random()*canvas.width,y:-Math.random()*canvas.height,s:(Math.random()*3+2)*D,c:'hsl('+Math.random()*360+',90%,65%)',vx:(Math.random()-.5)*4*D,vy:(Math.random()*2+2)*D,r:Math.random()*Math.PI*2,vr:(Math.random()-.5)*.2}));
+    let start, raf=requestAnimationFrame(function step(ts){
+        if(!start)start=ts; if(ts-start>1200)return cancelAnimationFrame(raf);
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        p.forEach(i=>{i.x+=i.vx;i.y+=i.vy;i.r+=i.vr;if(i.y>canvas.height){i.y=-10;i.x=Math.random()*canvas.width}
+        ctx.save();ctx.translate(i.x,i.y);ctx.rotate(i.r);ctx.fillStyle=i.c;ctx.fillRect(-i.s/2,-i.s/2,i.s,i.s*.6);ctx.restore();});
+        raf=requestAnimationFrame(step);});
+  }
+
+  window.startGame = startGame;
+  window.restartGame = restartGame;
+  window.nextChallenge = nextChallenge;
+  window.toggleSelect = toggleSelect;
+  window.checkAnswer = checkAnswer;
+  window.handleOptionKey = handleOptionKey;
+  window.loadPuzzle = loadPuzzle;
+  window.toggleFullScreen = toggleFullScreen;
+  window.checkDropdowns = checkDropdowns;
+  window.checkOrderingDropdowns = checkOrderingDropdowns;
+  </script>
+</body>
+</html>
+
